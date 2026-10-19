@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/growth", "destination": "/index.html" },
+    { "source": "/growth/", "destination": "/index.html" }
+  ]
+}

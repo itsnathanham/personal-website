@@ -11,10 +11,21 @@
     <meta property="og:title" content="Nathan Hamilton" />
     <meta property="og:description" content="0 to 1 product leader. Fintech, AI, growth." />
     <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/+$/, "") || "/";
+        if (path !== "/growth") return;
+        var description = "Nathan Hamilton — 0 to 1 growth leader. SEO, content, and paid acquisition.";
+        var desc = document.querySelector('meta[name="description"]');
+        if (desc) desc.setAttribute("content", description);
+        var og = document.querySelector('meta[property="og:description"]');
+        if (og) og.setAttribute("content", "0 to 1 growth leader. SEO, content, and paid acquisition.");
+      })();
+    </script>
     <meta property="og:image" content="https://nathanhamilton.com/assets/profile.png" />
     <!-- Update og:image to your deployed URL when publishing -->
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css" />
   </head>
   <body>
     <a href="#home" class="skip-link">Skip to main content</a>
@@ -27,8 +38,6 @@
     <script type="text/babel" data-presets="react">
       const { useState, useEffect, useRef } = React;
 
-      const WORDS = ["Fintech", "AI", "Growth"];
-
       function RotWord() {
         const [i, setI] = useState(0);
         const [vis, setVis] = useState(true);
@@ -37,7 +46,7 @@
           const doRotation = () => {
             setVis(false);
             setTimeout(() => {
-              setI((x) => (x + 1) % WORDS.length);
+              setI((x) => (x + 1) % VARIANT.words.length);
               setVis(true);
             }, 380);
           };
@@ -50,14 +59,15 @@
             if (intervalId) clearInterval(intervalId);
           };
         }, []);
-        return <span className={`rw grad ${vis ? "on" : "off"}`}>{WORDS[i]}</span>;
+        return <span className={`rw grad ${vis ? "on" : "off"}`}>{VARIANT.words[i]}</span>;
       }
 
       function scrollToSection(id) {
         const el = document.getElementById(id);
         if (el) {
           el.scrollIntoView({ behavior: "smooth" });
-          window.history.replaceState(null, "", "#" + id);
+          const path = window.location.pathname.replace(/\/+$/, "") || "/";
+          window.history.replaceState(null, "", (path === "/" ? "/" : path) + "#" + id);
         }
       }
 
@@ -193,11 +203,6 @@
         );
       }
 
-      const DEFAULT_QUESTIONS = [
-        "Analyze Nathan's fit for a specific role",
-        "Ask a question about Nathan's product leadership experience.",
-      ];
-
       function ChatBot() {
         const [messages, setMessages] = useState([]);
         const [input, setInput] = useState("");
@@ -304,7 +309,7 @@
             {messages.length === 0 ? (
               <div className="chat-default-questions">
                 <div className="chat-question-chips">
-                  {DEFAULT_QUESTIONS.map((q) => (
+                  {VARIANT.questions.map((q) => (
                     <button
                       key={q}
                       type="button"
@@ -389,11 +394,11 @@
           ],
           images: [
             {
-              src: "assets/building/ai-evals-dashboard.png",
+              src: "/assets/building/ai-evals-dashboard.png",
               alt: "Conversational AI & Evals dashboard comparing model pass rate, fail rate, cost, and latency",
             },
             {
-              src: "assets/building/ai-evals-run-detail.png",
+              src: "/assets/building/ai-evals-run-detail.png",
               alt: "Conversational AI & Evals run detail with by-model metrics and individual test cases",
             },
           ],
@@ -408,11 +413,11 @@
           links: [{ label: "Visit site", href: "https://dividend.watch/" }],
           images: [
             {
-              src: "assets/building/dividend-watch-features.png",
+              src: "/assets/building/dividend-watch-features.png",
               alt: "Dividend Watch product features: dividend tracker, safety score, portfolio calendar, and performance overview",
             },
             {
-              src: "assets/building/dividend-watch-dashboard.png",
+              src: "/assets/building/dividend-watch-dashboard.png",
               alt: "Dividend Watch portfolio dividends dashboard with income metrics and monthly payout chart",
             },
           ],
@@ -427,15 +432,15 @@
           links: [{ label: "Github", href: "https://github.com/itsnathanham" }],
           images: [
             {
-              src: "assets/building/golf-home.png",
+              src: "/assets/building/golf-home.png",
               alt: "Golf Lab home screen with weekly goals and practice calendar",
             },
             {
-              src: "assets/building/golf-last-round.png",
+              src: "/assets/building/golf-last-round.png",
               alt: "Golf Lab last round summary with score, GIR, FIR, and vs-par progression",
             },
             {
-              src: "assets/building/golf-round-detail.png",
+              src: "/assets/building/golf-round-detail.png",
               alt: "Golf Lab round detail scorecard for Fox Hollow Links",
             },
           ],
@@ -450,11 +455,11 @@
           links: [],
           images: [
             {
-              src: "assets/building/placeholder-coming-soon.svg",
+              src: "/assets/building/placeholder-coming-soon.svg",
               alt: "Habit Tracker screenshot coming soon",
             },
             {
-              src: "assets/building/placeholder-coming-soon.svg",
+              src: "/assets/building/placeholder-coming-soon.svg",
               alt: "Habit Tracker screenshot coming soon",
             },
           ],
@@ -462,28 +467,91 @@
       ];
 
       const DIVIDEND_WATCH_ITEMS = [
-        "Acquired an investing SaaS with a 1-star rating that drifted from its ICP. Took full P&L ownership and refocused the product around the core user — now consistently rated 5 stars with 39,000 users.",
-        "Rationalized a feature portfolio spanning 5 net-new builds (shipped 8 full-cycle features, sunset 3), sequenced around ICP re-engagement, leveraging user surveys & interviews and market research.",
-        "Defined product roadmap spanning 3 stakeholder groups, delivering an 18-month turnaround in under 12 months — 50% faster than forecasted and leading to a profitable exit.",
-        "Increased trial conversion from 28% to 73% diagnosing pain points and drop offs through user surveys, analytics, and UX audits. Rebuilt onboarding flows around TTV and product reliability.",
+        "Acquired an investing SaaS with a 1-star Trustpilot rating. Took full P&L ownership and refocused the product around the core user — now consistently rated 5 stars with 39,000 users.",
+        "Led a user research-grounded portfolio overhaul (8 features shipped, 3 sunset) sequenced around ICP re-engagement, completing the turnaround 50% ahead of forecast and enabling a profitable exit.",
+        "Defined product roadmap spanning 3 stakeholder groups, delivering a turnaround 50% faster than forecasted and leading to a profitable exit.",
+        "Increased trial-to-paid conversion from 28% to 73% by diagnosing drop-off through user surveys, analytics, and UX audits and rebuilding onboarding around TTV.",
         "Identified key 0 to 90-day retention levers and reduced churn from 11% to 5% partnering with engineering to prioritize data accuracy, API reliability, and user-requested feature updates.",
         "Identified pricing and feature portfolio opportunities, sequencing Pro tier feature releases and simplifying pricing to raise annual plan adoption from 40% to 85%, driving 119% LTV growth.",
-        "Owned product lifecycle for a Claude-powered dividend investing copilot, including system prompt engineering, guardrail design for regulatory compliance, evals strategy, and direct API integration.",
+        "Increased free-to-trial conversion from 8% to 15% through A/B testing pricing promos targeting behavioral and feature adoption user signals.",
         "Owned product lifecycle for AI-powered PDF portfolio import feature, using LLM document extraction to compress TTV to 2 minutes (80% improvement). Ran model training and golden dataset evals.",
+        "Owned product lifecycle for a Claude-powered dividend investing copilot, including system prompt engineering, guardrail design for regulatory compliance, evals strategy, and direct API integration.",
         "Accelerated engineering velocity shipping 15+ lifecycle product updates leveraging AI-assisted engineering workflows (Cursor, Claude Code, Figma).",
       ];
 
       const MOTLEY_FOOL_DIRECTOR_ITEMS = [
-        "Incubated a 0-to-1 consumer finance product that scaled to $100M revenue and a ~35-person organization by helping users make confident, trusted money decisions.",
-        "Secured $5M internal seed investment using a 50,000-respondent user research survey to sequence credit and banking as launch verticals, shape core UX, and build the momentum that won CEO and cross-functional buy-in on the product vision and to reprioritize resources toward the MVP.",
+        "Created and launched a 0-to-1 consumer finance product that grew to $100M+ revenue. Built and led the founding product, GTM, and growth marketing team.",
+        "Secured $5M in internal seed funding using a 50,000-respondent research survey that set credit and banking as launch verticals, shaped core UX, and won CEO buy-in to prioritize the MVP.",
         "Owned the product roadmap across 6 product verticals (credit cards, banking, mortgage, investing, insurance, personal loans), aligning 7 cross-functional teams behind a shared product vision.",
         "Led product rationalization of two absorbed business lines, recommending sunset of ~$6M annual revenue based on ICP misalignment.",
-        "Built the SEO function from zero. Conceived the strategy and led team through 1-to-100 stage to 5M MAUs and $7.2M revenue, capturing #1 rankings in high-competition personal finance categories.",
-        "Launched 8+ paid acquisition channels (email, display, PPC, social), scaling to a $50M+ annual budget. Owned lifecycle funnel performance and the platform infrastructure that powered it, including a custom CMS, reporting systems, attribution modeling, and A/B testing infrastructure.",
+        "Built the SEO function from zero, scaling organic to 5M MAUs and $7.2M revenue with #1 rankings in competitive categories, including credit cards, banking, mortgage, investing and personal loans.",
+        "Launched 8+ paid acquisition channels (PPC, display, social, sponsored email) that scaled spend to a $50M+ annual budget while improving paid ROI from -20% to +15%.",
+        "Owned platform infrastructure that powered lifecycle funnel optimization and scaling, including a custom CMS, reporting systems, attribution modeling, and self-serve A/B testing infrastructure.",
         "Optimized post-launch UX through behavioral analysis, usability interviews, and A/B testing, focused on information hierarchy and TTV, targeting 20%+ lift per experiment.",
-        "Recruited and built a 20-person team (3 product leads, 6 GTM strategists, 1 compliance lead, 10 contractors), directing cross-functional partnership with engineering, data science, and design to drive alignment and velocity behind product vision.",
+        "Recruited and built a 20-person team spanning product, GTM, paid acquisition marketing, and freelancers, directing cross-functional partnership with engineering, data science, and design.",
         "Targeted coaching accelerated 3 direct reports from IC to people-management roles in less than 12 months.",
       ];
+
+      const GROWTH_DIVIDEND_WATCH_ITEMS = [
+        "Acquired an investing SaaS with a 1-star Trustpilot rating. Took full P&L ownership and refocused the product around the core user — now consistently rated 5 stars with 39,000 users.",
+        "Led SEO content strategy, IA migration, and an AI-assisted production workflow, refocusing on transactional keywords to grow content output 75% and organic trials by 10%.",
+        "Led a user research-grounded portfolio overhaul (8 features shipped, 3 sunset) sequenced around ICP re-engagement, completing the turnaround 50% ahead of forecast and enabling a profitable exit.",
+        "Diagnosed indexation issues across 300,000+ page programmatic content library, led the fix with engineering (SSR migration, schema overhaul, linking architecture), increasing indexed pages 60%.",
+        "Grew LLM visibility 25% by leading a GEO/AEO strategy built on keyword and citation-source research, with a Reddit-first educational content program targeting transactional queries.",
+        "Increased trial-to-paid conversion from 28% to 73% by diagnosing drop-off through user surveys, analytics, and UX audits and rebuilding onboarding around TTV.",
+        "Cut churn from 11% to 5% and raised annual plan adoption from 40% to 85% through platform reliability fixes, user-driven feature launches, and simplified pricing, driving 119% LTV growth.",
+        "Owned product lifecycle for AI-powered PDF portfolio import feature, using LLM document extraction to compress TTV to 2 minutes (80% improvement). Ran model training and golden dataset evals.",
+        "Owned product lifecycle for a Claude-powered dividend investing copilot, including system prompt engineering, guardrail design for regulatory compliance, evals strategy, and direct API integration.",
+        "Accelerated engineering velocity shipping 15+ lifecycle product updates leveraging AI-assisted engineering workflows (Cursor, Claude Code, Figma).",
+      ];
+
+      const GROWTH_MOTLEY_FOOL_DIRECTOR_ITEMS = [
+        "Created and launched Motley Fool Money (FKA The Ascent), a 0-to-1 consumer finance product that grew to $100M+ revenue. Built and led the founding product, SEO, social, and content marketing team.",
+        "Built the SEO function from zero, scaling organic to 5M MAUs and $7.2M revenue with #1 rankings in competitive categories, including credit cards, banking, mortgage, investing and personal loans.",
+        "Launched 8+ paid acquisition channels (PPC, display, social, sponsored email) that scaled spend to a $50M+ annual budget while improving paid ROI from -20% to +15%.",
+        "Secured $5M in internal seed funding using a 50,000-respondent research survey that set credit and banking as launch verticals, shaped core UX, and won CEO buy-in to prioritize the MVP.",
+        "Owned platform infrastructure that powered lifecycle funnel optimization and scaling, including a custom CMS, reporting systems, attribution modeling, and self-serve A/B testing infrastructure.",
+        "Recruited and built a 20-person team spanning SEO, editorial, product, social, compliance and freelancers, directing cross-functional partnership with engineering, data science, and design.",
+        "Targeted coaching accelerated 3 direct reports from IC to people-management roles in less than 12 months.",
+      ];
+
+      const PAGE = window.location.pathname.replace(/\/+$/, "") === "/growth" ? "growth" : "product";
+
+      const VARIANT = {
+        product: {
+          words: ["Fintech", "AI", "Growth"],
+          role: "Product Leader",
+          prefix: "0 to 1 ",
+          lead: "9-figure product leader, acquisition to exit as a founder, with GM range in between.",
+          summary: "Incubated a 0-to-1 fintech product that scaled to $100M+ revenue (driving a XX% increase in the enterprise valuation), leading the product vision with P&L ownership. Acquired an investing analytics SaaS as a founder, executing a product-led turnaround to improve trust, activation, retention, and monetization (+119% LTV, 11% to 5% churn, 28% to 73% trial conversion). Equally comfortable with 0-to-1 vision, 1-to-100 scale, shipping AI in regulated spaces, and the full-stack product work in between.",
+          cta: "Get to Know My Product Work with AI",
+          chatHeading: "Get to Know My Product Work",
+          questions: [
+            "Analyze Nathan's fit for a specific role",
+            "Ask a question about Nathan's product leadership experience.",
+          ],
+          resumeHref: "/assets/Nathan Hamilton Resume Product Manager.pdf",
+          resumeFile: "Nathan Hamilton Resume Product Manager.pdf",
+          dividendWatch: DIVIDEND_WATCH_ITEMS,
+          motleyFool: MOTLEY_FOOL_DIRECTOR_ITEMS,
+        },
+        growth: {
+          words: ["Growth", "SEO", "Paid", "Product", "Fintech"],
+          role: "Leader",
+          prefix: "0-to-1 ",
+          description: "Growth leader who took The Ascent at The Motley Fool from 0-to-1, building the SEO, editorial, and paid acquisition foundation for a product that grew to $100M+ annual revenue (driving a XX% increase in the enterprise valuation), and leading a 20-person team with P&L ownership. As a founder, acquired a 1-star investing SaaS and led a content- and product-led turnaround to 5 stars (+119% LTV, 11% to 5% churn reduction, 28% to 73% trial conversion) and a profitable exit.",
+          cta: "Get to Know My Growth Work with AI",
+          chatHeading: "Get to Know My Growth Work",
+          questions: [
+            "Analyze Nathan's fit for a specific role",
+            "Ask a question about Nathan's growth marketing experience.",
+          ],
+          resumeHref: "/assets/Nathan Hamilton Resume Growth Marketing.pdf",
+          resumeFile: "Nathan Hamilton Resume Growth Marketing.pdf",
+          dividendWatch: GROWTH_DIVIDEND_WATCH_ITEMS,
+          motleyFool: GROWTH_MOTLEY_FOOL_DIRECTOR_ITEMS,
+        },
+      }[PAGE];
 
       function BuildingProjects() {
         const [openId, setOpenId] = useState(BUILDING_DATA[0].id);
@@ -611,23 +679,27 @@
                 <div className="hgrid">
                   <div className="hero-content">
                     <h1>
-                      <span className="grad">0 to 1 </span>
+                      <span className="grad">{VARIANT.prefix}</span>
                       <RotWord />
                       <br />
-                      <span className="grad">Product Leader</span>
+                      <span className="grad">{VARIANT.role}</span>
                     </h1>
-                    <p className="hero-lead">
-                      <strong>9-figure product creator, acquisition to exit as a founder, with GM range in between</strong>
-                    </p>
-                    <p>
-                      Incubated a 0-to-1 fintech product that scaled to $100M revenue, leading the product vision with P&amp;L ownership, resulting in a xx% increase in the enterprise valuation. Acquired an investing analytics SaaS as a founder, executing a product-led turnaround to improve trust, activation, retention, and monetization (+119% LTV, 11% to 5% churn, 28% to 73% trial conversion) in under a year. Equally comfortable with 0-to-1 vision, 1-to-100 scale, shipping AI in regulated spaces, and the full-stack product work in between.
-                    </p>
+                    {VARIANT.description ? (
+                      <p>{VARIANT.description}</p>
+                    ) : (
+                      <>
+                        <p className="hero-lead">
+                          <strong>{VARIANT.lead}</strong>
+                        </p>
+                        <p>{VARIANT.summary}</p>
+                      </>
+                    )}
                   </div>
                   <div className="hero-photo" style={{ display: "flex", justifyContent: "center" }}>
                     <div className="ring" aria-hidden="true">
                       <div className="ring-in">
                         <img
-                          src="assets/profile.png"
+                          src="/assets/profile.png"
                           alt="Nathan Hamilton"
                           loading="lazy"
                           style={{ width: "100%", height: "100%", objectFit: "cover" }}
@@ -637,7 +709,7 @@
                   </div>
                   <div className="hero-cta">
                     <a href="#chatbot" className="btn-g">
-                      Get to Know My Product Work with AI
+                      {VARIANT.cta}
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ marginLeft: 4, verticalAlign: "middle" }}>
                         <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" />
                       </svg>
@@ -654,7 +726,7 @@
                 <div className="wrap">
                   <h2 className="sh">Experience</h2>
                   <div style={{ marginBottom: 24 }}>
-                    <a href="assets/Nathan Hamilton Resume Product Manager.docx" className="resume-download" target="_blank" rel="noreferrer" download="Nathan Hamilton Resume Product Manager.docx">
+                    <a href={VARIANT.resumeHref} className="resume-download" target="_blank" rel="noreferrer" download={VARIANT.resumeFile}>
                       Download full resume
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -670,7 +742,7 @@
                           <span className="resume-title">Head of Product & Growth</span>
                           <span className="resume-meta">Dividend Watch (NH82 Media) • 2022 – 2026</span>
                         </div>
-                        <RoleBody items={DIVIDEND_WATCH_ITEMS} />
+                        <RoleBody items={VARIANT.dividendWatch} />
                       </div>
                       <div className="resume-timeline">
                         <div className="resume-timeline-item">
@@ -678,7 +750,7 @@
                             <span className="resume-title">Director, Product & Growth</span>
                             <span className="resume-meta">Motley Fool • 2016 – 2022</span>
                           </div>
-                          <RoleBody items={MOTLEY_FOOL_DIRECTOR_ITEMS} />
+                          <RoleBody items={VARIANT.motleyFool} />
                         </div>
                         <div className="resume-timeline-item">
                           <div className="resume-item-header">
@@ -739,7 +811,7 @@
             <div id="chatbot" className="section-anchor">
               <div className="strip">
                 <div className="wrap">
-                  <h2 className="sh">Get to Know My Product Work</h2>
+                  <h2 className="sh">{VARIANT.chatHeading}</h2>
                   <div style={{ paddingTop: 0, paddingBottom: 48 }}>
                     <ChatBot />
                   </div>
