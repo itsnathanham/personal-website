@@ -114,12 +114,6 @@
     body: videoHTML + '<p class="video-cap">' + esc(v.caption) + "</p>",
   });
 
-  html += '<div class="shortcuts">' +
-    '<button class="shortcut" type="button" data-open-ai>' + ICON.spark + '<div><div class="a">' + esc(C.jobFit.title) + '</div><div class="b">Match to the JD</div></div></button>' +
-    '<button class="shortcut" type="button" data-goto="experience">' + ICON.grid + '<div><div class="a">Experience</div><div class="b">Roles and results</div></div></button>' +
-    '<button class="shortcut" type="button" data-goto="links">' + ICON.email + '<div><div class="a">Contact</div><div class="b">Email, LinkedIn</div></div></button>' +
-    "</div>";
-
   // Achievements
   var A = C.achievements;
   html += '<section class="sec" id="achievements"><div class="sec-head"><h2>' + esc(A.title) + "</h2>" +
