@@ -213,6 +213,7 @@
     '<div class="ai-body" id="aiBody"><p class="ai-intro">' + esc(J.intro) + "</p>" +
     '<div class="jd-card" id="jdCard"><div class="a">' + esc(J.jobLabel) + '</div><div class="b">' + esc(J.jobMeta) + '</div><div class="jd-text">' + esc(J.jd) + '</div><button class="jd-toggle" type="button" id="jdToggle">Show full description</button></div>' +
     '<button class="run-btn" type="button" id="runBtn">' + esc(J.runLabel) + "</button>" +
+    (J.runNote ? '<p class="run-note" id="runNote">' + esc(J.runNote) + "</p>" : "") +
     '<ol class="steps" id="steps" hidden>' + J.steps.map(function (s) { return '<li class="step"><span class="ic"></span><span>' + esc(s) + "</span></li>"; }).join("") + "</ol>" +
     '<div class="msgs" id="msgs"></div></div>' +
     '<form class="ai-input" id="aiForm" hidden><input id="aiInput" type="text" autocomplete="off" placeholder="' + esc(J.followUpPlaceholder) + '" aria-label="' + esc(J.followUpPlaceholder) + '"><button type="submit" aria-label="Send">' + ICON.send + "</button></form>" +
@@ -473,6 +474,7 @@
       finishSteps("done");
       paint();
       runBtn.hidden = true;
+      var rn = document.getElementById("runNote"); if (rn) rn.hidden = true;
       form.hidden = false;
     } catch (err) {
       busy = false;

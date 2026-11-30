@@ -133,6 +133,7 @@ window.PORTFOLIO = {
     jobLabel: "SoFi · Principal Product Manager",
     jobMeta: "SF / NYC / Seattle",
     runLabel: "Analyze Nathan's fit for this role",
+    runNote: "Shows where I'm strongest, and where my experience is lighter.",
     steps: [
       "Reading the SoFi job description",
       "Pulling out the core requirements",
