@@ -132,7 +132,7 @@ window.PORTFOLIO = {
     intro: "Ask Nathan's AI assistant how his background lines up with this role. It reads the job description below and matches it against his experience.",
     jobLabel: "SoFi · Principal Product Manager",
     jobMeta: "SF / NYC / Seattle",
-    runLabel: "Analyze my fit for this role",
+    runLabel: "Analyze Nathan's fit for this role",
     steps: [
       "Reading the SoFi job description",
       "Pulling out the core requirements",
