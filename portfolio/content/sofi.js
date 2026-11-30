@@ -54,7 +54,6 @@ window.PORTFOLIO = {
     title: "Skills",
     items: [
       { name: "Consumer finance product", level: 0.8, note: "Owned 6-vertical roadmap spanning credit, banking, investing, mortgage, loans, and insurance" },
-      { name: "Vision and multi-year roadmap", level: 0.8, note: "6-vertical roadmap for a 0→1 product" },
       { name: "Owning P&L and business outcomes", level: 0.93, note: "Full P&L as a founder and at $100M+ scale" },
       { name: "Experimentation and metrics", level: 0.93, note: "Experimentation lead at 10M MAU scale" },
       { name: "Cross-functional and executive leadership", level: 0.8, note: "Aligned 7 XFN teams behind product vision" },
