@@ -73,6 +73,16 @@
       }
       return '<div class="exits"><span class="exit-start"></span><span class="exit-fill"></span>' + nodes + "</div>";
     }
+    if (card.chart === "stars") {
+      // Rating that climbs from `from` stars to `to` stars, one star at a time.
+      var from = card.from || 1, to = card.to || 5, st = "";
+      var star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5-4.8-4.5 6.5-.8z"/></svg>';
+      for (var j = 1; j <= 5; j++) {
+        var cls = j <= from ? "star on" : j <= to ? "star grow" : "star";
+        st += '<span class="' + cls + '" style="transition-delay:' + (j <= from ? 0 : 0.3 + (j - from - 1) * 0.28) + 's">' + star + "</span>";
+      }
+      return '<div class="stars" role="img" aria-label="Rating rose from ' + from + ' to ' + to + ' stars">' + st + "</div>";
+    }
     if (card.chart === "dots") return '<div class="exit-dots"><span></span><span></span></div>';
     return lineViz(card.chart);
   }
@@ -116,7 +126,7 @@
     '<button class="pill-coach" type="button" data-open-ai><span class="orb" id="navOrb"></span>' + esc(C.aiPillLabel) + "</button>" +
     "</nav>";
   html += '<header class="app-header"><div class="waves"><div class="w-left">' + waveSVG() + '</div><div class="w-right">' + waveSVG() + "</div></div>";
-  html += '<div class="greeting"><h1>' + esc(C.greeting) + '</h1><div class="chips">' +
+  html += '<div class="greeting"><h1>' + esc(C.greeting) + "</h1>" + (C.mission ? '<p class="mission">' + esc(C.mission) + "</p>" : "") + '<div class="chips">' +
     C.pills.map(function (p) { return '<span class="chip">' + (ICON[p.icon] || "") + esc(p.text) + "</span>"; }).join("") +
     "</div></div></header>";
 
@@ -137,7 +147,7 @@
     (A.link ? '<button class="sec-link" type="button" data-goto="' + A.link.target + '">' + esc(A.link.label) + ICON.chevRight + "</button>" : "") +
     '</div><div class="tiles">' +
     A.cards.map(function (c) {
-      var flow = c.chart === "bar" || c.chart === "dots" || c.chart === "columns" || c.chart === "exits";
+      var flow = c.chart === "bar" || c.chart === "dots" || c.chart === "columns" || c.chart === "exits" || c.chart === "stars";
       return '<div class="tile reveal' + (c.wide ? " is-wide" : "") + '"><div class="label">' + esc(c.label) + '</div><div class="val">' + esc(c.value) +
         (c.sup ? "<sup>" + esc(c.sup) + "</sup>" : "") + (c.unit ? '<span class="unit"> ' + esc(c.unit) + "</span>" : "") + "</div>" +
         (c.sub ? '<div class="sub">' + esc(c.sub) + "</div>" : "") +

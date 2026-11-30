@@ -21,6 +21,7 @@ window.PORTFOLIO = {
 
   // Greeting
   greeting: "Good day, SoFi team",
+  mission: "I build products that help people get their money right.",
   // PLACEHOLDER: Nathan to finalize these two pills.
   pills: [
     { icon: "briefcase", text: "10+ yrs consumer finance" },
@@ -43,9 +44,10 @@ window.PORTFOLIO = {
     title: "", // no heading; the link still shows
     link: { label: "See experience", target: "experience" },
     cards: [
-      { label: "Revenue built", value: "$100M", sup: "+", sub: "0→1 consumer finance", chart: "columns", columns: [{ value: 0 }, { value: 1, label: "$100M" }] },
+      { label: "Revenue built", value: "$100M", sup: "+", sub: "0-to-1 consumer finance", chart: "columns", columns: [{ value: 0 }, { value: 1, label: "$100M" }] },
       { label: "Founder", value: "2x", unit: "exits", chart: "exits", exits: 2 },
-      { label: "User LTV", value: "+119", sup: "%", sub: "Dividend Watch turnaround in under 12 months", chart: "line-step", wide: true },
+      { label: "User LTV", value: "+119", sup: "%", sub: "Dividend Watch turnaround in under 12 months", chart: "line-step" },
+      { label: "Trustpilot rating", value: "1→5", unit: "stars", sub: "Dividend Watch, now 39K users", chart: "stars", from: 1, to: 5 },
     ],
   },
 
@@ -54,6 +56,7 @@ window.PORTFOLIO = {
     title: "Skills",
     items: [
       { name: "0-to-1 consumer finance product", level: 0.93, note: "Owned 6-vertical roadmap spanning credit, banking, investing, mortgage, loans, and insurance" },
+      { name: "Member-obsessed product", level: 0.93, note: "50K-respondent research shaped the core UX" },
       { name: "Owning P&L and business outcomes", level: 0.93, note: "Full P&L as a founder and at $100M+ scale" },
       { name: "Experimentation and metrics", level: 0.93, note: "Experimentation lead at 10M MAU scale" },
       { name: "Cross-functional and executive leadership", level: 0.8, note: "Aligned 7 XFN teams behind product vision" },
