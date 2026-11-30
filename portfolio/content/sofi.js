@@ -59,8 +59,8 @@ window.PORTFOLIO = {
       { name: "Experimentation and metrics", level: 0.93, note: "A/B testing platform, 28% → 73% trials" },
       { name: "Cross-functional and executive leadership", level: 0.8, note: "Won a $5M CEO seed, aligned 7 teams" },
       { name: "AI-powered consumer products", level: 0.7, note: "Shipped LLM import and an AI copilot" },
-      { name: "Technical and platform fluency", level: 0.58, note: "Owned CMS, attribution, testing platforms" },
-      { name: "Regulated environments and compliance", level: 0.58, note: "Compliance workflows, AI guardrails" },
+      { name: "Technical and platform fluency", level: 0.7, note: "Owned CMS, attribution, testing platforms" },
+      { name: "Regulated environments and compliance", level: 0.7, note: "Compliance workflows, AI guardrails" },
     ],
   },
 
