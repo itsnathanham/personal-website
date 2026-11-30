@@ -34,9 +34,9 @@ window.PORTFOLIO = {
     subtitle: "",
     meta: "2:00",
     metaSub: "Video",
-    // PLACEHOLDER: set embedUrl to a YouTube/Vimeo/Loom embed link once the video is hosted.
-    // While it is null, a styled "coming soon" frame shows instead.
-    video: { embedUrl: null, caption: "" },
+    // Self-hosted video: set src to the MP4 (e.g. "/assets/video/nathan-sofi.mp4" or a Vercel Blob URL)
+    // and poster to a still frame. While src is null, a styled "coming soon" frame shows instead.
+    video: { src: null, poster: null, embedUrl: null, caption: "" },
   },
 
   // PLACEHOLDER: Nathan to finalize these four tiles.

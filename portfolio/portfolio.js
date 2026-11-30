@@ -19,6 +19,8 @@
     coin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.4-.9-1.5-1.5-2.8-1.5-1.6 0-2.8.8-2.8 2.1 0 2.8 5.7 1.6 5.7 4.3 0 1.3-1.2 2.2-2.9 2.2-1.4 0-2.5-.6-2.9-1.6M12 6v1.7M12 16.3V18"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
     download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    pause: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    expand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     play: '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
@@ -105,7 +107,15 @@
   clock += ":" + String(now.getMinutes()).padStart(2, "0");
 
   var v = C.intro.video;
-  var videoHTML = v.embedUrl
+  function fmtTime(t) { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  var videoHTML = v.src
+    ? '<div class="video vplayer is-idle" data-vplayer>' +
+        '<video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>' +
+        '<button class="play" type="button" aria-label="Play video">' + ICON.play + "</button>" +
+        '<div class="vbar"><button class="vbtn" type="button" data-vtoggle aria-label="Pause">' + ICON.pause + '</button>' +
+        '<div class="vtrack" data-vseek><div class="vfill"></div></div><span class="vtime">0:00</span>' +
+        '<button class="vbtn" type="button" data-vfs aria-label="Full screen">' + ICON.expand + "</button></div></div>"
+    : v.embedUrl
     ? '<div class="video"><iframe src="' + esc(v.embedUrl) + '" title="' + esc(C.intro.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
     : '<div class="video" role="img" aria-label="Video coming soon"><div class="play">' + ICON.play + '</div><span class="soon">Video coming soon</span></div>';
 
@@ -252,6 +262,36 @@
     }
     if (e.target.closest("[data-open-ai]")) openAI();
     if (e.target.closest("[data-close-ai]")) closeAI();
+  });
+
+  // ---------- self-hosted video player ----------
+  root.querySelectorAll("[data-vplayer]").forEach(function (box) {
+    var vid = box.querySelector("video"), fill = box.querySelector(".vfill"), time = box.querySelector(".vtime");
+    var tog = box.querySelector("[data-vtoggle]");
+    function sync() {
+      var playing = !vid.paused && !vid.ended;
+      box.classList.toggle("is-playing", playing);
+      tog.innerHTML = playing ? ICON.pause : ICON.play;
+      tog.setAttribute("aria-label", playing ? "Pause" : "Play");
+    }
+    function toggle() { if (vid.paused || vid.ended) { box.classList.remove("is-idle"); vid.play(); } else vid.pause(); }
+    box.querySelector(".play").addEventListener("click", toggle);
+    vid.addEventListener("click", toggle);
+    tog.addEventListener("click", toggle);
+    ["play", "pause", "ended"].forEach(function (ev) { vid.addEventListener(ev, sync); });
+    vid.addEventListener("loadedmetadata", function () { time.textContent = fmtTime(vid.duration); });
+    vid.addEventListener("timeupdate", function () {
+      if (vid.duration) fill.style.width = (vid.currentTime / vid.duration) * 100 + "%";
+      time.textContent = fmtTime(vid.duration - vid.currentTime);
+    });
+    box.querySelector("[data-vseek]").addEventListener("click", function (e) {
+      var r = this.getBoundingClientRect();
+      if (vid.duration) vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
+    });
+    box.querySelector("[data-vfs]").addEventListener("click", function () {
+      if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+      else if (box.requestFullscreen) box.requestFullscreen();
+    });
   });
 
   // ---------- on-load / in-view animations ----------
