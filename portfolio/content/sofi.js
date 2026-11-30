@@ -44,7 +44,7 @@ window.PORTFOLIO = {
     title: "", // no heading; the link still shows
     link: { label: "See experience", target: "experience" },
     cards: [
-      { label: "Revenue built", value: "$100M", sup: "+", sub: "0-to-1 consumer finance", chart: "columns", columns: [{ value: 0 }, { value: 1, label: "$100M" }] },
+      { label: "Product revenue", value: "$100M", sup: "+", sub: "0-to-1 consumer finance", chart: "columns", columns: [{ value: 0 }, { value: 1, label: "$100M" }] },
       { label: "Founder", value: "2x", unit: "exits", chart: "exits", exits: 2 },
       { label: "User LTV", value: "+119", sup: "%", sub: "Dividend Watch turnaround in under 12 months", chart: "line-step" },
       { label: "Trustpilot rating", value: "1→5", unit: "stars", sub: "Dividend Watch growth built on user trust", chart: "stars", from: 1, to: 5 },
