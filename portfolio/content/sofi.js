@@ -23,8 +23,8 @@ window.PORTFOLIO = {
   greeting: "Good day, SoFi team",
   // PLACEHOLDER: Nathan to finalize these two pills.
   pills: [
-    { icon: "diamond", text: "15+ yrs in PM" },
-    { icon: "gift", text: "$100M+ built" },
+    { icon: "briefcase", text: "15+ yrs in PM" },
+    { icon: "coin", text: "$100M+ built" },
   ],
 
   // The big accordion (open by default)
