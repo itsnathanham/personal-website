@@ -1,6 +1,20 @@
 {
   "rewrites": [
-    { "source": "/growth", "destination": "/index.html" },
-    { "source": "/growth/", "destination": "/index.html" }
+    {
+      "source": "/growth",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/growth/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sofi",
+      "destination": "/portfolio/sofi.html"
+    },
+    {
+      "source": "/sofi/",
+      "destination": "/portfolio/sofi.html"
+    }
   ]
 }

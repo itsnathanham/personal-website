@@ -114,6 +114,7 @@ async function handleApi(req, res, name) {
 function serveStatic(req, res) {
   let urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   if (urlPath === "/" || urlPath === "/growth" || urlPath === "/growth/") urlPath = "/index.html";
+  if (urlPath === "/sofi" || urlPath === "/sofi/") urlPath = "/portfolio/sofi.html";
   const filePath = path.normalize(path.join(ROOT, urlPath));
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
