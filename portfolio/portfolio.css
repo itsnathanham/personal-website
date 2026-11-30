@@ -30,7 +30,7 @@ a { color: inherit; text-decoration: none; }
   scrollbar-width: none;
 }
 .scroller::-webkit-scrollbar { display: none; }
-.statusbar, .island, .stage-caption { display: none; }
+.statusbar, .island { display: none; }
 
 @media (min-width: 640px) and (min-height: 600px) {
   body {
@@ -77,10 +77,6 @@ a { color: inherit; text-decoration: none; }
   .statusbar .sb-icons { display: flex; gap: 6px; align-items: center; }
   .device .topnav { padding-top: 60px; }
   .device .ai-panel { top: 60px; }
-  .stage-caption {
-    display: block; color: var(--text-3); font-size: 14px; letter-spacing: 0.02em;
-    opacity: 0; animation: fadein 0.8s ease 1s forwards;
-  }
 }
 @keyframes dissolve { to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes fadein { to { opacity: 1; } }

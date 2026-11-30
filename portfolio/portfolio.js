@@ -187,7 +187,7 @@
     "</section>";
 
   html += "</div></div>"; // screen, device
-  html += '<div class="stage-caption">' + esc("Nathan Hamilton · " + C.role + " · " + C.company) + "</div></div></div>";
+  html += "</div></div>"; // device-wrap, stage
 
   var root = document.getElementById("root");
   root.innerHTML = html;
@@ -195,7 +195,7 @@
   // Scale the fixed-size phone canvas to fit the desktop viewport.
   var wrap = document.getElementById("deviceWrap");
   function fit() {
-    var s = Math.min(1, (window.innerHeight - 32) / 920, (window.innerWidth - 32) / 430);
+    var s = Math.min(1, (window.innerHeight - 32) / 880, (window.innerWidth - 32) / 430);
     wrap.style.setProperty("--s", s.toFixed(3));
   }
   fit();
