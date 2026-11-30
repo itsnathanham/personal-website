@@ -56,6 +56,11 @@
     if (card.chart === "bar") {
       return '<div class="bar-wrap"><div class="bar-note">' + esc(card.barNote || "") + '</div><div class="bar-track"><div class="bar-fill" data-to="' + (card.barTo || 0.7) + '"></div></div></div>';
     }
+    if (card.chart === "columns") {
+      return '<div class="cols">' + card.columns.map(function (c) {
+        return '<div class="col"><span class="col-label">' + esc(c.label || "") + '</span><span class="col-bar" data-h="' + c.value + '"></span></div>';
+      }).join("") + "</div>";
+    }
     if (card.chart === "dots") return '<div class="exit-dots"><span></span><span></span></div>';
     return lineViz(card.chart);
   }
@@ -121,7 +126,7 @@
     '</div><div class="tiles">' +
     A.cards.map(function (c) {
       return '<div class="tile reveal"><div class="label">' + esc(c.label) + '</div><div class="val">' + esc(c.value) +
-        (c.sup ? "<sup>" + esc(c.sup) + "</sup>" : "") + '</div><div class="sub">' + esc(c.sub) + '</div><div class="viz' + (c.chart === "bar" || c.chart === "dots" ? " flow" : "") + '">' + vizFor(c) + "</div></div>";
+        (c.sup ? "<sup>" + esc(c.sup) + "</sup>" : "") + '</div><div class="sub">' + esc(c.sub) + '</div><div class="viz' + (c.chart === "bar" || c.chart === "dots" || c.chart === "columns" ? " flow" : "") + '">' + vizFor(c) + "</div></div>";
     }).join("") + "</div></section>";
 
   // Skills
@@ -225,6 +230,7 @@
   function activate(el) {
     el.classList.add("in-view");
     el.querySelectorAll(".marker").forEach(function (m) { m.style.left = parseFloat(m.getAttribute("data-level")) * 100 + "%"; });
+    el.querySelectorAll(".col-bar").forEach(function (b) { b.style.height = Math.max(0.04, parseFloat(b.getAttribute("data-h"))) * 100 + "%"; });
     el.querySelectorAll(".bar-fill").forEach(function (b) { b.style.width = parseFloat(b.getAttribute("data-to")) * 100 + "%"; });
   }
   var reveals = root.querySelectorAll(".reveal");

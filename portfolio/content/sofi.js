@@ -43,7 +43,7 @@ window.PORTFOLIO = {
     title: "Achievements",
     link: { label: "See experience", target: "experience" },
     cards: [
-      { label: "Revenue built", value: "$100M", sup: "+", sub: "0→1 consumer finance", chart: "line-up" },
+      { label: "Revenue built", value: "$100M", sup: "+", sub: "0→1 consumer finance", chart: "columns", columns: [{ value: 0 }, { value: 1, label: "$100M" }] },
       { label: "Exits", value: "2x", sub: "Built and sold", chart: "dots" },
       { label: "Trial conversion", value: "3x", sub: "Dividend Watch turnaround", chart: "bar", barFrom: 0.28, barTo: 0.73, barNote: "28% → 73%" },
       { label: "Customer LTV", value: "+119", sup: "%", sub: "In under 12 months", chart: "line-step" },

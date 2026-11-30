@@ -244,6 +244,13 @@ a { color: inherit; text-decoration: none; }
 .in-view .exit-dots span:nth-child(1)::after { transition-delay: 0.3s; }
 .in-view .exit-dots span:nth-child(2)::after { transition-delay: 0.75s; }
 
+.cols { display: flex; align-items: flex-end; justify-content: center; gap: 22px; height: 92px; }
+.col { width: 34px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.col-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; opacity: 0; transition: opacity 0.4s ease 1.2s; white-space: nowrap; }
+.in-view .col-label { opacity: 1; }
+.col-bar { display: block; width: 100%; height: 0; max-height: calc(100% - 24px); border-radius: 6px 6px 2px 2px; background: var(--accent); transition: height 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.3s; }
+.col:first-child .col-bar { max-height: 100%; }
+
 /* Skill cards */
 .skills { display: flex; flex-direction: column; gap: 12px; }
 .skill {
