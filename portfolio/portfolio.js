@@ -119,7 +119,7 @@
     sub: esc(C.intro.subtitle),
     meta: esc(C.intro.meta),
     metaSub: esc(C.intro.metaSub),
-    body: videoHTML + '<p class="video-cap">' + esc(v.caption) + "</p>",
+    body: videoHTML + (v.caption ? '<p class="video-cap">' + esc(v.caption) + "</p>" : ""),
   });
 
   // Achievements

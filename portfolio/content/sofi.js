@@ -30,12 +30,12 @@ window.PORTFOLIO = {
   // The big accordion (open by default)
   intro: {
     title: "Meet Nathan",
-    subtitle: "A 2 minute intro",
+    subtitle: "",
     meta: "2:00",
     metaSub: "Video",
     // PLACEHOLDER: set embedUrl to a YouTube/Vimeo/Loom embed link once the video is hosted.
     // While it is null, a styled "coming soon" frame shows instead.
-    video: { embedUrl: null, caption: "Why I'm a fit for the Principal PM role, in about 2 minutes." },
+    video: { embedUrl: null, caption: "" },
   },
 
   // PLACEHOLDER: Nathan to finalize these four tiles.

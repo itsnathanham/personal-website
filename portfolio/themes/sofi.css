@@ -39,6 +39,6 @@
   /* Skill bar gradient (left = low, right = high) */
   --bar-gradient: linear-gradient(90deg, #e8453c 0%, #f08a2c 28%, #f5c93f 52%, #a8cf3a 76%, #4cc14c 100%);
 
-  --radius-card: 22px;
+  --radius-card: 20px;
   --radius-pill: 999px;
 }
