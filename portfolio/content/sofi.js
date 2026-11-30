@@ -53,7 +53,7 @@ window.PORTFOLIO = {
   skills: {
     title: "Skills",
     items: [
-      { name: "Consumer fintech", level: 0.8, note: "0→1 finance product scaled to 10M MAUs" },
+      { name: "Consumer finance product", level: 0.8, note: "6-vertical roadmap spanning credit, banking, investing, mortgage, loans, and insurance" },
       { name: "Vision and multi-year roadmap", level: 0.8, note: "6-vertical roadmap for a 0→1 product" },
       { name: "Owning P&L and business outcomes", level: 0.93, note: "Full P&L as a founder and at $100M+ scale" },
       { name: "Experimentation and metrics", level: 0.93, note: "A/B testing platform, 28% → 73% trials" },
