@@ -73,7 +73,6 @@ window.PORTFOLIO = {
         title: "Head of Product & Growth",
         org: "Dividend Watch (NH82 Media)",
         years: "2022 – 2026",
-        tag: "Founder",
         items: [
           "Acquired an investing SaaS with a 1-star Trustpilot rating. Took full P&L ownership and refocused the product around the core user — now consistently rated 5 stars with 39,000 users.",
           "Led a user research-grounded portfolio overhaul (8 features shipped, 3 sunset) sequenced around ICP re-engagement, completing the turnaround 50% ahead of forecast and enabling a profitable exit.",
