@@ -129,11 +129,10 @@ window.PORTFOLIO = {
   // AI job fit tool. Uses the main site's /api/chat and its system prompt, unchanged.
   jobFit: {
     title: "Ask Nathan AI",
-    intro: "Ask Nathan's AI assistant how his background lines up with this role. It reads the job description below and matches it against his experience.",
+    intro: "Ask Nathan's AI assistant how his background lines up with this role. The AI copilot reads the job description below and matches it against his experience for an honest assessment of where he's strongest and where his experience is lighter.",
     jobLabel: "SoFi · Principal Product Manager",
     jobMeta: "SF / NYC / Seattle",
     runLabel: "Analyze Nathan's fit for this role",
-    runNote: "Shows where I'm strongest, and where my experience is lighter.",
     steps: [
       "Reading the SoFi job description",
       "Pulling out the core requirements",
