@@ -153,7 +153,7 @@
       body: body,
     });
   });
-  html += '<a class="row-card" href="' + C.resume.href + '" download="' + esc(C.resume.file) + '"><span class="row-icon is-accent">' + ICON.doc +
+  html += '<a class="row-card" href="' + C.resume.href + '" download="' + esc(C.resume.file) + '"><span class="row-icon">' + ICON.doc +
     '</span><span class="row-text"><div class="a">' + esc(C.resume.label) + '</div></span><span class="row-end">' + ICON.download + "</span></a>";
   html += "</section>";
 
