@@ -60,7 +60,7 @@ window.PORTFOLIO = {
       { name: "Cross-functional and executive leadership", level: 0.8, note: "Aligned 7 XFN teams behind product vision" },
       { name: "AI-powered consumer products", level: 0.7, note: "Shipped LLM import and an AI copilot" },
       { name: "Technical and platform fluency", level: 0.7, note: "Owned CMS, attribution, testing platforms" },
-      { name: "Regulated environments and compliance", level: 0.7, note: "Compliance workflows, AI guardrails" },
+      { name: "Regulated environments and compliance", level: 0.7, note: "Founding compliance lead, AI evals & guardrails" },
     ],
   },
 
