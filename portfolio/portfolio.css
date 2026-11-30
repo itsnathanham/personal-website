@@ -384,8 +384,11 @@ a { color: inherit; text-decoration: none; }
 .ai-input[hidden] { display: none; }
 
 @media (max-width: 360px) {
-  .pill-primary { font-size: 13px; padding: 0 10px; }
-  .pill-coach { font-size: 14.5px; padding-right: 12px; }
+  .topnav { padding-left: 12px; padding-right: 12px; gap: 5px; }
+  .avatar { width: 34px; height: 34px; }
+  .pill-primary { font-size: 13px; padding: 0 10px; height: 32px; }
+  .pill-coach { font-size: 13.5px; padding: 0 10px 0 4px; height: 36px; gap: 6px; }
+  .pill-coach .orb { width: 26px; height: 26px; }
   .nav-spacer { display: none; }
   .tile .val { font-size: 26px; }
 }

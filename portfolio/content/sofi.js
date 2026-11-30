@@ -17,7 +17,7 @@ window.PORTFOLIO = {
     file: "Nathan Hamilton Resume Product Manager SoFi.pdf",
     label: "Download resume",
   },
-  aiPillLabel: "AI job fit",
+  aiPillLabel: "Ask Nathan AI",
 
   // Greeting
   greeting: "Good day, SoFi team",
@@ -129,7 +129,7 @@ window.PORTFOLIO = {
 
   // AI job fit tool. Uses the main site's /api/chat and its system prompt, unchanged.
   jobFit: {
-    title: "AI job fit",
+    title: "Ask Nathan AI",
     intro: "Ask Nathan's AI assistant how his background lines up with this role. It reads the job description below and matches it against his experience.",
     jobLabel: "SoFi · Principal Product Manager",
     jobMeta: "SF / NYC / Seattle",
