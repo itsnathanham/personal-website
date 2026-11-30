@@ -59,7 +59,6 @@ window.PORTFOLIO = {
       { name: "Member-obsessed product", level: 0.93, note: "Deep focus on user research drives outcomes for users" },
       { name: "Owning P&L and business outcomes", level: 0.93, note: "Full P&L as a founder and at $100M+ scale" },
       { name: "Experimentation and metrics", level: 0.93, note: "Experimentation lead at 10M MAU scale" },
-      { name: "Cross-functional and executive leadership", level: 0.8, note: "Aligned 7 XFN teams behind product vision" },
       { name: "AI-powered consumer products", level: 0.7, note: "Shipped LLM import and an AI copilot" },
       { name: "Technical and platform fluency", level: 0.8, note: "Owned CMS, attribution, testing platforms" },
       { name: "Regulated environments and compliance", level: 0.8, note: "Founding compliance lead, AI evals & guardrails" },
