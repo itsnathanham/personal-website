@@ -17,6 +17,7 @@
     gift: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8S10.5 3 8 4s.5 4 4 4zM12 8s1.5-5 4-4-.5 4-4 4z"/></svg>',
     briefcase: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 12.5h18M11 12.5v1.5h2v-1.5"/></svg>',
     coin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.4-.9-1.5-1.5-2.8-1.5-1.6 0-2.8.8-2.8 2.1 0 2.8 5.7 1.6 5.7 4.3 0 1.3-1.2 2.2-2.9 2.2-1.4 0-2.5-.6-2.9-1.6M12 6v1.7M12 16.3V18"/></svg>',
+    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
     download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     play: '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -153,17 +154,20 @@
     });
   });
   html += '<a class="row-card" href="' + C.resume.href + '" download="' + esc(C.resume.file) + '"><span class="row-icon is-accent">' + ICON.doc +
-    '</span><span class="row-text"><div class="a">' + esc(C.resume.label) + '</div><div class="b">PDF · tailored for ' + esc(C.company) + '</div></span><span class="row-end">' + ICON.download + "</span></a>";
+    '</span><span class="row-text"><div class="a">' + esc(C.resume.label) + '</div></span><span class="row-end">' + ICON.download + "</span></a>";
   html += "</section>";
 
   // Links
   html += '<section class="sec" id="links"><div class="sec-head"><h2>' + esc(C.links.title) + '</h2></div><div class="list-card">' +
     C.links.items.map(function (l) {
-      var external = /^https?:/.test(l.href);
-      return '<div class="list-row"><span class="row-icon">' + (ICON[l.kind] || ICON.web) + '</span>' +
-        '<a class="row-text" href="' + esc(l.href) + '"' + (external ? ' target="_blank" rel="noreferrer"' : "") + '><div class="a">' + esc(l.label) + '</div><div class="b">' + esc(l.value) + "</div></a>" +
-        (l.kind === "email" ? '<button class="copy-btn" type="button" data-copy="' + esc(l.value) + '">Copy</button>' : '<span class="row-end">' + ICON.chevRight + "</span>") +
-        "</div>";
+      var inner = '<span class="row-icon">' + (ICON[l.kind] || ICON.web) + "</span>";
+      if (l.kind === "email") {
+        return '<div class="list-row">' + inner + '<a class="row-text" href="' + esc(l.href) + '"><div class="a">' + esc(l.label) + '</div><div class="b">' + esc(l.value) + "</div></a>" +
+          '<button class="copy-btn" type="button" data-copy="' + esc(l.value) + '">Copy</button></div>';
+      }
+      return '<a class="list-row" href="' + esc(l.href) + '" target="_blank" rel="noreferrer">' + inner +
+        '<span class="row-text"><div class="a">' + esc(l.label) + '</div><div class="b">' + esc(l.value) + "</div></span>" +
+        '<span class="row-end" aria-label="Opens in a new tab">' + ICON.external + "</span></a>";
     }).join("") + "</div></section>";
 
   html += '<p class="foot">' + esc(C.footer) + "</p>";

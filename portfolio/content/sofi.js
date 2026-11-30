@@ -170,12 +170,11 @@ Nice to have
 
   // Links (contact info from the main site)
   links: {
-    title: "Get in touch",
+    title: "Contact",
     items: [
       { kind: "email", label: "Email", value: "nathanhamilton82@gmail.com", href: "mailto:nathanhamilton82@gmail.com" },
       { kind: "linkedin", label: "LinkedIn", value: "nathan-hamilton-8492456", href: "https://www.linkedin.com/in/nathan-hamilton-8492456/" },
       { kind: "github", label: "GitHub", value: "itsnathanham", href: "https://github.com/itsnathanham" },
-      { kind: "web", label: "Full portfolio", value: "nathanhamilton-pm.com", href: "/" },
     ],
   },
 
