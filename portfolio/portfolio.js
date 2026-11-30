@@ -52,7 +52,7 @@
     var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
     var last = pts[pts.length - 1];
     return '<svg class="draw" viewBox="0 0 100 74" preserveAspectRatio="none"><path class="ln" vector-effect="non-scaling-stroke" d="' + d + '"/></svg>' +
-      '<svg viewBox="0 0 100 74" preserveAspectRatio="none" style="pointer-events:none"><ellipse class="end" cx="' + last[0] + '" cy="' + last[1] + '" rx="2.6" ry="3.6"/></svg>';
+      '<span class="end-dot" style="left:' + last[0] + '%;top:' + (last[1] / 74) * 100 + '%"></span>';
   }
 
   function vizFor(card) {
@@ -63,6 +63,15 @@
       return '<div class="cols">' + card.columns.map(function (c) {
         return '<div class="col"><span class="col-label">' + esc(c.label || "") + '</span><span class="col-bar" data-h="' + c.value + '"></span></div>';
       }).join("") + "</div>";
+    }
+    if (card.chart === "exits") {
+      // Founder journey: a track that fills left to right and checks off each exit.
+      var n = card.exits || 2, nodes = "";
+      for (var k = 0; k < n; k++) {
+        var at = Math.round(((k + 1) / n) * 100);
+        nodes += '<span class="exit-node" style="left:' + at + '%;transition-delay:' + (0.3 + (1.1 * (k + 1)) / n) + 's"></span>';
+      }
+      return '<div class="exits"><span class="exit-start"></span><span class="exit-fill"></span>' + nodes + "</div>";
     }
     if (card.chart === "dots") return '<div class="exit-dots"><span></span><span></span></div>';
     return lineViz(card.chart);
@@ -124,12 +133,15 @@
 
   // Achievements
   var A = C.achievements;
-  html += '<section class="sec" id="achievements"><div class="sec-head"><h2>' + esc(A.title) + "</h2>" +
+  html += '<section class="sec" id="achievements"><div class="sec-head">' + (A.title ? "<h2>" + esc(A.title) + "</h2>" : "") +
     (A.link ? '<button class="sec-link" type="button" data-goto="' + A.link.target + '">' + esc(A.link.label) + ICON.chevRight + "</button>" : "") +
     '</div><div class="tiles">' +
     A.cards.map(function (c) {
-      return '<div class="tile reveal"><div class="label">' + esc(c.label) + '</div><div class="val">' + esc(c.value) +
-        (c.sup ? "<sup>" + esc(c.sup) + "</sup>" : "") + '</div><div class="sub">' + esc(c.sub) + '</div><div class="viz' + (c.chart === "bar" || c.chart === "dots" || c.chart === "columns" ? " flow" : "") + '">' + vizFor(c) + "</div></div>";
+      var flow = c.chart === "bar" || c.chart === "dots" || c.chart === "columns" || c.chart === "exits";
+      return '<div class="tile reveal' + (c.wide ? " is-wide" : "") + '"><div class="label">' + esc(c.label) + '</div><div class="val">' + esc(c.value) +
+        (c.sup ? "<sup>" + esc(c.sup) + "</sup>" : "") + (c.unit ? '<span class="unit"> ' + esc(c.unit) + "</span>" : "") + "</div>" +
+        (c.sub ? '<div class="sub">' + esc(c.sub) + "</div>" : "") +
+        '<div class="viz' + (flow ? " flow" : "") + '">' + vizFor(c) + "</div></div>";
     }).join("") + "</div></section>";
 
   // Skills
