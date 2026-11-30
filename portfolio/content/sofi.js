@@ -23,7 +23,7 @@ window.PORTFOLIO = {
   greeting: "Good day, SoFi team",
   // PLACEHOLDER: Nathan to finalize these two pills.
   pills: [
-    { icon: "briefcase", text: "10+ yrs in PM" },
+    { icon: "briefcase", text: "10+ yrs consumer finance" },
     { icon: "coin", text: "$100M product builder" },
   ],
 
@@ -53,10 +53,10 @@ window.PORTFOLIO = {
   skills: {
     title: "Skills",
     items: [
+      { name: "Consumer fintech", level: 0.8, note: "0→1 finance product scaled to 10M MAUs" },
       { name: "Vision and multi-year roadmap", level: 0.8, note: "6-vertical roadmap for a 0→1 product" },
       { name: "Owning P&L and business outcomes", level: 0.93, note: "Full P&L as a founder and at $100M+ scale" },
       { name: "Experimentation and metrics", level: 0.93, note: "A/B testing platform, 28% → 73% trials" },
-      { name: "Consumer fintech", level: 0.8, note: "Credit, banking, mortgage, investing" },
       { name: "Cross-functional and executive leadership", level: 0.8, note: "Won a $5M CEO seed, aligned 7 teams" },
       { name: "AI-powered consumer products", level: 0.7, note: "Shipped LLM import and an AI copilot" },
       { name: "Technical and platform fluency", level: 0.58, note: "Owned CMS, attribution, testing platforms" },
