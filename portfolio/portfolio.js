@@ -20,7 +20,6 @@
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
     download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     pause: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
-    expand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     play: '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
@@ -108,16 +107,20 @@
 
   var v = C.intro.video;
   function fmtTime(t) { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  var vcls = v.portrait ? " is-portrait" : "";
   var videoHTML = v.src
-    ? '<div class="video vplayer is-idle" data-vplayer>' +
-        '<video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>' +
+    ? '<div class="video' + vcls + ' vplayer is-idle" data-vplayer>' +
+        '<video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">' +
+          (v.captions ? '<track kind="captions" src="' + esc(v.captions) + '" srclang="en" label="English" default>' : "") + "</video>" +
+        '<div class="vcap" aria-hidden="true"></div>' +
         '<button class="play" type="button" aria-label="Play video">' + ICON.play + "</button>" +
         '<div class="vbar"><button class="vbtn" type="button" data-vtoggle aria-label="Pause">' + ICON.pause + '</button>' +
         '<div class="vtrack" data-vseek><div class="vfill"></div></div><span class="vtime">0:00</span>' +
-        '<button class="vbtn" type="button" data-vfs aria-label="Full screen">' + ICON.expand + "</button></div></div>"
+        (v.captions ? '<button class="vbtn vcc is-on" type="button" data-vcc aria-label="Turn captions off" aria-pressed="true">CC</button>' : "") +
+        "</div></div>"
     : v.embedUrl
-    ? '<div class="video"><iframe src="' + esc(v.embedUrl) + '" title="' + esc(C.intro.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
-    : '<div class="video" role="img" aria-label="Video coming soon"><div class="play">' + ICON.play + '</div><span class="soon">Video coming soon</span></div>';
+    ? '<div class="video' + vcls + '"><iframe src="' + esc(v.embedUrl) + '" title="' + esc(C.intro.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+    : '<div class="video' + vcls + '" role="img" aria-label="Video coming soon"><div class="play">' + ICON.play + '</div><span class="soon">Video coming soon</span></div>';
 
   var html = "";
   html += '<div class="stage"><div class="device-wrap" id="deviceWrap"><div class="device"><div class="island"></div><div class="screen" id="screen">';
@@ -289,10 +292,25 @@
       var r = this.getBoundingClientRect();
       if (vid.duration) vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
     });
-    box.querySelector("[data-vfs]").addEventListener("click", function () {
-      if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
-      else if (box.requestFullscreen) box.requestFullscreen();
-    });
+    // Captions: read cues from the track and draw them in our own overlay so they sit above the control bar.
+    var cc = box.querySelector("[data-vcc]"), capEl = box.querySelector(".vcap"), capsOn = true;
+    if (cc && vid.textTracks.length) {
+      var tr = vid.textTracks[0];
+      tr.mode = "hidden";
+      var drawCap = function () {
+        var c = tr.activeCues && tr.activeCues[0];
+        capEl.textContent = capsOn && c ? c.text : "";
+        capEl.classList.toggle("has-text", !!capEl.textContent);
+      };
+      tr.addEventListener("cuechange", drawCap);
+      cc.addEventListener("click", function () {
+        capsOn = !capsOn;
+        cc.classList.toggle("is-on", capsOn);
+        cc.setAttribute("aria-pressed", capsOn ? "true" : "false");
+        cc.setAttribute("aria-label", capsOn ? "Turn captions off" : "Turn captions on");
+        drawCap();
+      });
+    }
   });
 
   // ---------- on-load / in-view animations ----------
