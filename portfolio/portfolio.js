@@ -111,10 +111,13 @@
   var vcls = v.portrait ? " is-portrait" : "";
   var videoHTML = v.src
     ? '<div class="video' + vcls + ' vplayer is-idle" data-vplayer>' +
-        '<video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>' +
+        '<video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">' +
+          (v.captions ? '<track kind="captions" src="' + esc(v.captions) + '" srclang="en" label="English" default>' : "") + "</video>" +
+        '<div class="vcap" aria-hidden="true"></div>' +
         '<button class="play" type="button" aria-label="Play video">' + ICON.play + "</button>" +
         '<div class="vbar"><button class="vbtn" type="button" data-vtoggle aria-label="Pause">' + ICON.pause + '</button>' +
         '<div class="vtrack" data-vseek><div class="vfill"></div></div><span class="vtime">0:00</span>' +
+        (v.captions ? '<button class="vbtn vcc is-on" type="button" data-vcc aria-label="Turn captions off" aria-pressed="true">CC</button>' : "") +
         '<button class="vbtn" type="button" data-vfs aria-label="Full screen">' + ICON.expand + "</button></div></div>"
     : v.embedUrl
     ? '<div class="video' + vcls + '"><iframe src="' + esc(v.embedUrl) + '" title="' + esc(C.intro.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
@@ -290,6 +293,25 @@
       var r = this.getBoundingClientRect();
       if (vid.duration) vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
     });
+    // Captions: read cues from the track and draw them in our own overlay so they sit above the control bar.
+    var cc = box.querySelector("[data-vcc]"), capEl = box.querySelector(".vcap"), capsOn = true;
+    if (cc && vid.textTracks.length) {
+      var tr = vid.textTracks[0];
+      tr.mode = "hidden";
+      var drawCap = function () {
+        var c = tr.activeCues && tr.activeCues[0];
+        capEl.textContent = capsOn && c ? c.text : "";
+        capEl.classList.toggle("has-text", !!capEl.textContent);
+      };
+      tr.addEventListener("cuechange", drawCap);
+      cc.addEventListener("click", function () {
+        capsOn = !capsOn;
+        cc.classList.toggle("is-on", capsOn);
+        cc.setAttribute("aria-pressed", capsOn ? "true" : "false");
+        cc.setAttribute("aria-label", capsOn ? "Turn captions off" : "Turn captions on");
+        drawCap();
+      });
+    }
     box.querySelector("[data-vfs]").addEventListener("click", function () {
       if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
       else if (box.requestFullscreen) box.requestFullscreen();

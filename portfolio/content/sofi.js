@@ -32,11 +32,11 @@ window.PORTFOLIO = {
   intro: {
     title: "Meet Nathan",
     subtitle: "",
-    meta: "2:00",
+    meta: "2:14",
     metaSub: "Video",
     // Self-hosted video: set src to the MP4 (e.g. "/assets/video/nathan-sofi.mp4" or a Vercel Blob URL)
     // and poster to a still frame. While src is null, a styled "coming soon" frame shows instead.
-    video: { src: null, poster: null, portrait: true, embedUrl: null, caption: "" },
+    video: { src: "/assets/video/nathan-sofi.mp4", poster: "/assets/video/nathan-sofi-poster.jpg", captions: "/assets/video/nathan-sofi.vtt", portrait: true, embedUrl: null, caption: "" },
   },
 
   // PLACEHOLDER: Nathan to finalize these four tiles.
