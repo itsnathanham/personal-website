@@ -108,16 +108,17 @@
 
   var v = C.intro.video;
   function fmtTime(t) { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  var vcls = v.portrait ? " is-portrait" : "";
   var videoHTML = v.src
-    ? '<div class="video vplayer is-idle" data-vplayer>' +
+    ? '<div class="video' + vcls + ' vplayer is-idle" data-vplayer>' +
         '<video src="' + esc(v.src) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + ' playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>' +
         '<button class="play" type="button" aria-label="Play video">' + ICON.play + "</button>" +
         '<div class="vbar"><button class="vbtn" type="button" data-vtoggle aria-label="Pause">' + ICON.pause + '</button>' +
         '<div class="vtrack" data-vseek><div class="vfill"></div></div><span class="vtime">0:00</span>' +
         '<button class="vbtn" type="button" data-vfs aria-label="Full screen">' + ICON.expand + "</button></div></div>"
     : v.embedUrl
-    ? '<div class="video"><iframe src="' + esc(v.embedUrl) + '" title="' + esc(C.intro.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
-    : '<div class="video" role="img" aria-label="Video coming soon"><div class="play">' + ICON.play + '</div><span class="soon">Video coming soon</span></div>';
+    ? '<div class="video' + vcls + '"><iframe src="' + esc(v.embedUrl) + '" title="' + esc(C.intro.title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+    : '<div class="video' + vcls + '" role="img" aria-label="Video coming soon"><div class="play">' + ICON.play + '</div><span class="soon">Video coming soon</span></div>';
 
   var html = "";
   html += '<div class="stage"><div class="device-wrap" id="deviceWrap"><div class="device"><div class="island"></div><div class="screen" id="screen">';

@@ -36,7 +36,7 @@ window.PORTFOLIO = {
     metaSub: "Video",
     // Self-hosted video: set src to the MP4 (e.g. "/assets/video/nathan-sofi.mp4" or a Vercel Blob URL)
     // and poster to a still frame. While src is null, a styled "coming soon" frame shows instead.
-    video: { src: null, poster: null, embedUrl: null, caption: "" },
+    video: { src: null, poster: null, portrait: true, embedUrl: null, caption: "" },
   },
 
   // PLACEHOLDER: Nathan to finalize these four tiles.
